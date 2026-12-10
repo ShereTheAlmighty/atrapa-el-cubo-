@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    #cuadro {
+      width: 50px;
+      height: 50px;
+      background-color: red;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+  <p id="mensaje">Puntos: <span id="puntos">0</span></p>
+  <div id="cuadro"></div>
+
+  <script>
+    const cuadro = document.getElementById('cuadro');
+    const puntos = document.getElementById('puntos');
+    const mensaje = document.getElementById('mensaje');
+    let contador = 0;
+
+    cuadro.addEventListener('click', (e) => {
+      e.stopPropagation(); // Evita que el clic pase al fondo y te haga perder
+      contador++;
+      puntos.textContent = contador;
+      
+      cuadro.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+      cuadro.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+    });
+
+    // Si haces clic en cualquier lugar fuera del cuadro, pierdes
+    document.addEventListener('click', () => {
+      mensaje.textContent = '¡Perdiste! Puntos finales: ' + contador;
+      cuadro.style.display = 'none'; // Oculta el cuadro usando CSS
+    });
+  </script>
+</body>
+</html>
